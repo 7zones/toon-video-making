@@ -1,0 +1,64 @@
+{
+ "id": "reel",
+ "title": "Tên video",
+ "language": "vi",
+ "head": [
+  "Dòng 1 của tiêu đề",
+  "dòng 2 màu đỏ"
+ ],
+ "close": [
+  "Gửi cho người thân",
+  "để cùng cảnh giác nhé"
+ ],
+ "brand": {
+  "logo": "brand/logo.png",
+  "site": "example.com"
+ },
+ "voice": {
+  "id": "aN7cv9yXNrfIR87bDmyD",
+  "name": "Ninh Đôn",
+  "model": "eleven_v4",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "speed": 1
+ },
+ "say": {
+  "iPhone": "ai-phôn",
+  "App Store": "Áp-xto",
+  "OTP": "ô-tê-pê",
+  "Wi-Fi": "oai-phai",
+  "app": "áp"
+ },
+ "whisper_prompt": "iPhone, Cài đặt, ứng dụng, App Store",
+ "compounds": [],
+ "lines": [
+  {
+   "id": "a",
+   "text": "Câu mở đầu.",
+   "tone": "serious"
+  },
+  {
+   "id": "b",
+   "text": "Câu thứ hai."
+  }
+ ],
+ "gaps": {
+  "lead": 0.3,
+  "breath": 0.5,
+  "breath_from": "b",
+  "before": {},
+  "outro_gap": 1,
+  "outro_len": 4.3
+ },
+ "music": {
+  "file": "",
+  "lufs": -18.5,
+  "duck": 7,
+  "fade": 1.2,
+  "parts": [
+   {
+    "from": 0
+   }
+  ]
+ }
+}

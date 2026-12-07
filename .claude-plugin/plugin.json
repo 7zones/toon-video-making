@@ -1,0 +1,9 @@
+{
+  "name": "toon-video-making",
+  "displayName": "Toon Video Making",
+  "description": "Short cartoon explainer videos made in code: flat characters in an ink-outlined 3D world built new for each story, real iPhone screens, word-synced captions, a GPT-written script and an ElevenLabs narrator.",
+  "homepage": "https://github.com/7zones/toon-video-making",
+  "repository": "https://github.com/7zones/toon-video-making",
+  "license": "MIT",
+  "keywords": ["video", "explainer", "cartoon", "animation", "remotion", "three.js", "reels", "narration", "captions", "skill"]
+}

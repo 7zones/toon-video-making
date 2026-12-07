@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+out/
+tmp/
+.env
+*.skill
+# sound files are downloaded by each user from their Pixabay pages (see the SOURCES.md lists); never commit them
+*.mp3
+*.wav
+*.mp4

@@ -1,0 +1,8 @@
+{
+  "name": "toon-video-making",
+  "description": "Short cartoon explainer videos for social feeds, made with Claude Code.",
+  "owner": { "name": "Toon Video Making" },
+  "plugins": [
+    { "name": "toon-video-making", "source": "./", "description": "Short cartoon explainer videos made in code with Remotion and three.js, with a GPT-written script and an ElevenLabs narrator." }
+  ]
+}
