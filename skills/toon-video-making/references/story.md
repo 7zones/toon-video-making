@@ -5,7 +5,8 @@ two moods, the one gliding camera, flat cartoon characters on cards, building he
 screens, the headline, captions and end card. It has no place of its own. Every video builds its own world in
 `src/reel/set.ts` (the place, the cast, the props) and its story in `src/reel/story.ts`. Never reuse an earlier video's
 place, characters or props: a test video that did was rejected by the owner ("ur reusing most of the art from the last
-video").
+video"). A complete video to learn the API from is in `examples/sample-reel/` (44 s, a pier on a lake); the same rule
+applies to it.
 
 ## Files you write
 | File | What goes in it |
@@ -115,7 +116,8 @@ frame(c, H, yFrac, fov, a = 0, p = -8, xShift = 0)
 { at, move, c, push, drift, turn, via, cInf, focus }
 // at: when it arrives; move: glide length (0 = a cut); push: share of the way toward the look point while it holds;
 // drift: metres drifted while it holds (default: sideways by about a ninth of the framing's height, so close-ups
-// stay on their subject and wide shots move enough); turn: 1 or -1 for a half-circle turn; cInf: background blur (0 to 12)
+// stay on their subject and wide shots move enough; it is a distance over the whole hold, so on a hold under about
+// 1.5 s it rushes and on one over about 5 s it barely moves: set your own there); turn: 1 or -1 for a half-circle turn; cInf: background blur (0 to 12)
 ```
 - One continuous camera: glide between framings on the narrator's breaths, creep while holding (push, a slow truck,
   about 1 degree of lean) so no stretch is ever frozen. At most two hard cuts per reel (e.g. to a second place and back).
@@ -133,7 +135,12 @@ frame(c, H, yFrac, fov, a = 0, p = -8, xShift = 0)
   (`quiet` in `config.ts` ends at the same time).
 - A framing a real screen grows out of must hold perfectly still: fix its lean with
   `const still = (c: Cam, roll: number): Cam => ({ ...c, roll })` and give it `push: 0, drift: [0, 0, 0]`.
-- The closing shot rises out over the place under the end card and keeps rising slowly to the last frame.
+- The closing shot rises out over the place under the end card and is still rising on the last frame. A glide that
+  arrives exactly on the last frame eases to a stop first and left 0.9 s of frozen picture under one end card: let it
+  arrive after the reel ends, or arrive early and let the hold's creep carry on.
+- The other shapes are windows on the 9:16 picture (`engine/view.ts`): wider at the sides, cut at the top and bottom.
+  16:9 shows only its rows from about y 240 to 1290, 1:1 from 160 to 1385, 4:5 nearly all of it. A prop that has to be
+  seen (a cloud over the cast, a sign on a roof) must sit inside the 16:9 rows, or the framing has to be wider.
 - `rig(S, T.end)` returns `camAt` and `GLIDES` (the cues put a whoosh on each glide).
 
 ## The cast (`engine/rick.ts`, drawn in code on cards facing the camera)
@@ -148,8 +155,9 @@ w.seller.show(cam, [x, 0, z], 1, (g) => rick(g, SELLER, o), JSON.stringify(o, q2
   t }`. Also `headTilt`, `blink`, `walk` (a phase that swings the legs), `propL`/`propR`, `squash`.
 - The look (the outfit object): `outfit` tee, hoodie, vest, suit, trench, lab, school, overalls, pilot, toga; `top`,
   `pants`, `shoes`, `skin` colours; `hairStyle`/`hat` long, bun, pigtails, curly, spiky, bald, cap, straw, beanie,
-  fedora, hardhat, hood...; `hair`, `hatCol`; `glasses` (round, aviator, goggles), `beard`, `moustache`, `backpack`,
-  `tie`, `mask`; `kid: true` for a child. Props in hand: phone, coffee, briefcase, clipboard, book, coin, sack, wrench,
+  fedora, hardhat, hood...; `hair`, `hatCol`; `glasses` (round, aviator, goggles), `beard`, `moustache`, `goatee`
+  (each takes its colour, not `true`), `backpack`, `tie`, `mask`; `kid: true` for a child. The `vest` outfit is a
+  hi-vis work vest (orange panels, reflective bands), not a waistcoat. Props in hand: phone, coffee, briefcase, clipboard, book, coin, sack, wrench,
   magnifier, scroll... Give every character its own silhouette and colours; never reuse another video's cast designs.
 - `this.handCard()` + `drawHand`: a pointing hand for taps on a 3D phone. It comes in, presses on its word and lifts
   off at once so the page change shows. Use it for any control low on the phone: the iOS end-call button sits at
@@ -185,13 +193,17 @@ Use them wherever the viewer has to act or recognise their own phone (settings p
   (`PH = phoneAt(SPEC)`, the same spec the set's `BigPhone` was built with).
   Never hand-measure its position: hand-placed screens drifted 80 px and covered the next picture.
 - Building blocks in `engine/screens.tsx` and `ios/IOS.tsx`: `Phone`, `Zoom`, `Dim`, `useFull`, `Home` (any `APPS`
-  list), `Rows`, `Root`, `General`, `Update`, `Auto` (the real Cài đặt pages), `FromIcon`, `Finger`, `Push`,
+  list; `badge` names the app that carries a red "1"; `cell` and `iconAt` give an icon's place), `Rows`, `Root`, `General`, `Update`, `Auto` (the real Cài đặt pages), `FromIcon`, `Finger`, `Push`,
   `StatusBar`, `NavTitle`, `Toggle`. Build each sequence for this video's story.
 - The camera holds still while a screen is open (its framing uses `still()`), and settles before it leaves.
 - Everything that matters sits in the screen's top 430 pt: the 4:5, 1:1 and 16:9 shapes show a centred phone panel of
   just that part over the blurred, darkened room. A control low on the real phone (the end-call button, the keyboard)
   is shown on the 3D phone with `w.hand` instead.
 - Every layer is the full 393 x 852 pt screen (shorter layers let the home dock show through while it shrinks).
+- A home screen of your own needs `zIndex: 0` on its root like the engine's `Home`: without it, its white status bar
+  stays on top of the app that opens over it and washes out that app's status bar.
+- `Finger` alone is too small for the motion check to see: a full-frame screen held between two taps counted as dead
+  frames (8% of one draft). Keep a thumb or hand travelling from one tap to the next.
 - A shrinking screen is fully faded before the next thing appears there; dim layers follow the opening, never snap on.
 - Taps: a soft fingertip on the right part of a row so its words stay readable; it lifts right after.
 

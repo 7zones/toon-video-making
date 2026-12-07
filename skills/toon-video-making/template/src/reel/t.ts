@@ -1,7 +1,7 @@
 // Every moment of this reel, keyed to a word of src/data/reel.json (no hard-coded seconds). Reactions land 2 frames
 // before their word: k(line, word, fallback fraction of the line, nth occurrence). Pure numbers only: the sound cues
 // read this file too. STARTER: it only knows the first and last lines; replace it with one key per picture beat
-// (see the skill's references/story.md), then check them all with `node tools/keys.mjs`.
+// (see the skill's examples/sample-reel/src/reel/t.ts), then check them all with `node tools/keys.mjs`.
 import d from "../data/reel.json";
 import { ReelData } from "../lib/timeline";
 import { keyer } from "../engine/t";

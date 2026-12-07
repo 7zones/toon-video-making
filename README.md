@@ -10,6 +10,8 @@ How-to reels, safety tips, one idea explained in about a minute
 [![Built with Remotion](https://img.shields.io/badge/built_with-Remotion-0B84F3)](https://www.remotion.dev)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+<img src="media/preview.gif" alt="Moments from the sample video: a phone falls into a lake, photo copies fly up to a cloud, a real iPhone screen, the end card" width="720">
+
 </div>
 
 ---
@@ -37,6 +39,20 @@ The whole video is code and data in one folder, so it can be rebuilt, re-timed a
 | **A new world every time** | Each video gets its own place, cast and props, designed from its script. |
 | **Real phone screens** | Where the viewer has to act, a real iPhone screen grows out of the 3D phone. |
 | **Captions that follow the voice** | The spoken word lights up. A two-line headline on the first frame, a brand card at the end. |
+
+## Gallery
+
+Frames from the sample video that ships with the skill, a 44-second explainer on photo backup.
+
+<table>
+  <tr>
+    <td><img src="media/still-1.jpg" alt="The hook: a phone slips from a man's hand on a pier, photos tied to it"></td>
+    <td><img src="media/still-2.jpg" alt="Under water, the phone sinks and drags the photos down"></td>
+    <td><img src="media/still-3.jpg" alt="Copies of each photo fly up to a cloud"></td>
+    <td><img src="media/still-4.jpg" alt="A real iPhone screen with the backup switch turned on"></td>
+    <td><img src="media/still-5.jpg" alt="The end card with a placeholder logo"></td>
+  </tr>
+</table>
 
 ## Install
 
@@ -102,6 +118,7 @@ skills/toon-video-making/
 ├── SKILL.md       workflow and rules
 ├── references/    the picture engine, sound, and the checks before anything is shown
 ├── template/      the project every video starts from: engine, tools, prompts, house rules
+├── examples/      a complete sample video to learn from and render
 ├── music/         the music library list
 ├── scripts/       creates a new video project from the template
 └── licenses/      licences of the two kits the engine builds on

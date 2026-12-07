@@ -2,7 +2,7 @@
 // overlay kit; the reel uses it in src/reel/screens.tsx). A screen grows out of the 3D phone's measured screen
 // rectangle (an `At`, in 9:16 px) into a full-screen iPhone and shrinks back into it. Building blocks only: Phone,
 // screenRect, useFull, Zoom, Dim, Rows, Home (the home screen and its icons), Root, General, Update, Auto (Cài đặt pages),
-// Finger, Push, FromIcon. Whole screen sequences are the reel's own (src/reel/screens.tsx). In 4:5, 1:1 and 16:9 the
+// Finger, Push, FromIcon. Whole screen sequences are the reel's own (src/reel/screens.tsx; the skill's examples/sample-reel has one, a Settings path). In 4:5, 1:1 and 16:9 the
 // same screens open as a phone panel in the middle of the picture
 // (its top 430 pt, where everything happens) over the dimmed room, since a full-width iPhone screen only makes sense in 9:16.
 import React from "react";
@@ -106,12 +106,14 @@ export const DOCK = [
   app("linear-gradient(180deg,#5CF777,#0CBD2A)", <path d="M32 14c-11 0-20 7-20 16 0 5 3 9 7 12-1 3-2 5-5 7 5 0 8-2 10-4 3 1 5 1 8 1 11 0 20-7 20-16S43 14 32 14z" fill="#fff" />),
   app("linear-gradient(180deg,#FF5E7A,#FA233B)", <path d="M27 18l16-4v24a5 5 0 1 1-3-4.6V22l-10 2.6V42a5 5 0 1 1-3-4.6z" fill="#fff" />),
 ];
-const cell = (i: number) => ({ x: 24 + (i % 4) * 92, y: 74 + Math.floor(i / 4) * 102 });
+/** the top-left of home-screen icon i (pt), four to a row */
+export const cell = (i: number) => ({ x: 24 + (i % 4) * 92, y: 74 + Math.floor(i / 4) * 102 });
 /** the centre of an app's icon on the home screen (pt) */
 export const iconAt = (label: string, apps: App[] = APPS) => { const i = apps.findIndex((a) => a.label === label); return { x: cell(i).x + 32, y: cell(i).y + 32 }; };
-/** the home screen; the app named `pressed` darkens while it is pressed (Cài đặt keeps its red badge) */
-export const Home: React.FC<{ press: number; apps?: App[]; pressed?: string }> = ({ press, apps = APPS, pressed = "Cài đặt" }) => (
-  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(170deg,#2F5FD0 0%,#7B4FD6 48%,#E0679A 100%)" }}>
+/** the home screen; the app named `pressed` darkens while it is pressed, the app named `badge` carries a red "1".
+ *  It is its own layer (zIndex 0), so its white status bar stays under an app that opens over it. */
+export const Home: React.FC<{ press: number; apps?: App[]; pressed?: string; badge?: string }> = ({ press, apps = APPS, pressed = "Cài đặt", badge }) => (
+  <div style={{ position: "absolute", inset: 0, zIndex: 0, background: "linear-gradient(170deg,#2F5FD0 0%,#7B4FD6 48%,#E0679A 100%)" }}>
     <StatusBar dark />
     {apps.map((a, i) => {
       const { x, y } = cell(i), set = a.label === "Cài đặt";
@@ -124,7 +126,7 @@ export const Home: React.FC<{ press: number; apps?: App[]; pressed?: string }> =
               <svg width="64" height="64" viewBox="0 0 64 64">{a.glyph}</svg>
             )}
           </div>
-          {set && <div style={{ position: "absolute", left: 58, top: -7, width: 24, height: 24, borderRadius: 12, background: "#FF3B30", color: "#fff", fontSize: 15, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center" }}>1</div>}
+          {a.label === badge && <div style={{ position: "absolute", left: 58, top: -7, width: 24, height: 24, borderRadius: 12, background: "#FF3B30", color: "#fff", fontSize: 15, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center" }}>1</div>}
           <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: set ? 600 : 500, color: "#fff", whiteSpace: "nowrap", textShadow: "0 1px 3px rgba(0,0,0,0.35)" }}>{a.label}</div>
         </div>
       );

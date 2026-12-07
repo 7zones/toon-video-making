@@ -11,7 +11,9 @@ Every rule here came from a real defect or an owner note on earlier reels.
    silence over 1.2 s, -14.0 LUFS, true peak at or below -2.0.
 4. `tools/qa_motion.py out/drafts/reel_9x16.mp4` (the kit's motion check): at least 91% of frames with local motion,
    at most 4.5% dead frames, no dead stretch over 0.7 s, moving area at least 30%, a new composition every 2.2 s or
-   sooner, at most 2 hard cuts. If it fails: more beats, more reactions, more background life, more camera moves.
+   sooner, at most 2 hard cuts. It measures every shape at its own proportions; the moving-area target was set on
+   9:16 videos, so in 4:5, 1:1 and 16:9 it is reported but does not fail (an approved reel measured 28 to 32% there).
+   Never add camera moves to one shape just to lift that number. If it fails: more beats, more reactions, more background life, more camera moves.
    What it counts (learned the hard way): a composition change is a big shift in the frame's colours, so a move
    between two similar framings is not one; cut between a face or phone close-up and a board or wide shot instead. The
    moving area counts only fast local motion (over about 90 px/s at 1080p) of part of the frame: walking, a jig on the

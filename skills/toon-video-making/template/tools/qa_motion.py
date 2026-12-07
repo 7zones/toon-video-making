@@ -9,6 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__)); v = os.path.abspath(sys.argv[
 tmp = tempfile.mkdtemp(); npz = os.path.join(tmp, 'm.npz')
 subprocess.run([sys.executable, os.path.join(here, 'motion.py'), v, npz], check=True)
 z = np.load(npz); D = {k: z['data'][:, i] for i, k in enumerate(z['cols'])}; N = len(D['diff']); FPS = 30
+tall = z['size'][0] / z['size'][1] < 0.7   # 9:16, the shape the targets were measured on
 cam = np.maximum(D['glob_mag'], np.abs(D['scale'] - 1) * 90); loc = D['moving_frac']
 ok = np.ones(N, bool)
 dead = (cam <= 0.08) & (loc <= 0.01); runs, r = [], 0
@@ -30,14 +31,18 @@ res = [
     ('local (non-camera) moving %', 100 * np.mean(loc > 0.01), '>=', 91),
     ('dead frames %', 100 * np.mean(dead), '<=', 4.5),
     ('longest dead stretch s', max(runs) / FPS, '<=', 0.7),
-    ('avg moving area %', 100 * loc.mean(), '>=', 30),
     ('composition change every s', dur / max(len(ev), 1), '<=', 2.2),
     ('hard cuts', ev.count('cut'), '<=', 2),
 ]
+area = ('avg moving area %', 100 * loc.mean(), '>=', 30)
 advisory = [
     ('camera roll frames %', 100 * np.mean(np.abs(D['rot']) > 0.03), '>=', 25),
     ('pull-back frames %', 100 * np.mean(D['scale'] < 0.9992), '>=', 14),
 ]
+# the moving-area target comes from 9:16 videos: the same scene fills less of a squarer or wider frame, so in the
+# other shapes it is reported but does not fail the check (dead frames and dead stretches still do)
+if tall: res.insert(4, area)
+else: advisory.insert(0, area)
 fails = 0
 for name, val, op, tgt in res:
     good = val >= tgt if op == '>=' else val <= tgt; fails += not good

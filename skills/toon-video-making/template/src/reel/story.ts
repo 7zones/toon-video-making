@@ -1,7 +1,7 @@
 // This reel's story in the 3D look: the camera's framings, the cast's poses and the props, all as pure functions of t
 // keyed to the words (t.ts), played in this reel's own place (set.ts). STARTER, a placeholder to replace beat by beat
 // with the script's pictures: one person on plain ground, a push in, the turn to daylight, a rise under the end card.
-// The skill's references/story.md explains every part of the API used here.
+// The skill's examples/sample-reel is a complete video to learn the API from (its pier and lake are that video's own world).
 import * as THREE from "three";
 import { T } from "./t";
 import { frame, rig, Shot } from "../engine/camera";

@@ -30,6 +30,8 @@ place, characters or props: the owner rejected a test video that did.
 - `references/story.md`: the engine and how to write a story (read before writing `src/reel/`).
 - `references/sound.md`: voice, music, cues, mix.
 - `references/checks.md`: the checks before showing anything, and every lesson learned.
+- `examples/sample-reel/`: a complete 44 s video on this engine with its own world (`set.ts`), to learn the API from
+  (`examples/README.md` says how to render it).
 - `references/stickstyle-rulebook.md`: the original kit's 51 motion rules (take the craft rules; ignore its "no
   captions", "English only", "never an explainer" and its script rules: word counts, 40-65 s, hook length; the script
   follows `docs/rules.md`).
@@ -89,6 +91,7 @@ clipped, headline-like or bookish gets rewritten as full everyday sentences (the
 ### 5. Voice, timing, cues, mix
 ```bash
 tools/build.sh    # record (new or changed passages only) -> assemble (word times, captions) -> cues -> mix
+                  # tools/build.sh c d --takes 5 records more takes of the passages holding lines c and d
 ```
 - Read the recording output: each take's word differences from the script and which one was picked. Check every
   tone-critical word. Its last line is the ElevenLabs characters billed this run and for the whole project; put both

@@ -1,0 +1,120 @@
+{
+ "id": "sample",
+ "title": "Bật sao lưu ảnh trước khi mất điện thoại",
+ "language": "vi",
+ "head": [
+  "Ảnh trong iPhone",
+  "có thể mất hết"
+ ],
+ "close": [
+  "Nhắc người thân",
+  "bật sao lưu nhé"
+ ],
+ "brand": {
+  "logo": "brand/logo.png",
+  "site": "example.com"
+ },
+ "voice": {
+  "id": "aN7cv9yXNrfIR87bDmyD",
+  "name": "Ninh Đôn",
+  "model": "eleven_v4",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "speed": 1
+ },
+ "say": {
+  "iPhone": "ai phôn",
+  "iCloud": "ai cờ lao"
+ },
+ "whisper_prompt": "iPhone, iCloud, Ảnh iCloud, Cài đặt, sao lưu, Đồng bộ hóa iPhone này",
+ "compounds": [
+  "sao lưu",
+  "đánh rơi",
+  "một lần",
+  "mất hết",
+  "ảnh icloud",
+  "đồng bộ",
+  "bộ hóa",
+  "hóa iphone",
+  "iphone này",
+  "chiếc máy",
+  "xuống nước",
+  "lấy mất",
+  "mất theo",
+  "tấm nào",
+  "có mạng",
+  "một bản",
+  "lên icloud",
+  "máy khác",
+  "xem được",
+  "hôm nay",
+  "mất máy",
+  "mới tiếc",
+  "đăng nhập icloud",
+  "bật luôn"
+ ],
+ "lines": [
+  {
+   "id": "a",
+   "text": "Chỉ cần đánh rơi một lần là ảnh trong iPhone của bạn có thể mất hết, nếu chưa bật sao lưu.",
+   "tone": "serious",
+   "picture": "At dusk on a lake pier, the phone slips from the father's hand toward the water, its photos trailing behind it; the two-line headline stands over the picture."
+  },
+  {
+   "id": "b",
+   "text": "Vì ảnh bạn chụp chỉ nằm trong đúng chiếc máy đó. Máy mà rơi xuống nước hay bị lấy mất thì ảnh cũng có thể mất theo.",
+   "tone": "serious",
+   "picture": "Under the water the phone sinks to the lake bed with every photo still tied to it; its screen goes dark and the photos vanish one by one."
+  },
+  {
+   "id": "c",
+   "text": "Nhưng nếu bạn đã bật Ảnh iCloud, thì chụp xong tấm nào, lúc có mạng máy sẽ tự lưu thêm một bản lên iCloud.",
+   "take": "new",
+   "picture": "Morning on the same pier: each photo the father takes of his daughter pops out of the phone and a copy flies up into a cloud above the lake."
+  },
+  {
+   "id": "d",
+   "text": "Lúc đó dù máy có mất, bạn chỉ cần đăng nhập iCloud của mình trên máy khác là lại xem được ảnh.",
+   "picture": "The phone slips into the lake again, but the photos stay in the cloud; he raises another phone and they come down into it."
+  },
+  {
+   "id": "e",
+   "text": "Muốn bật thì bạn mở Cài đặt, bấm vào tên của mình, chọn iCloud, chọn Ảnh, rồi bật Đồng bộ hóa iPhone này lên.",
+   "picture": "Real iPhone screens grow out of his phone: Cài đặt, the name row, iCloud, Ảnh, and the switch Đồng bộ hóa iPhone này turning green."
+  },
+  {
+   "id": "f",
+   "text": "Bạn bật luôn hôm nay đi, đừng để mất máy rồi mới tiếc.",
+   "picture": "Father and daughter wave on the pier under the cloud that keeps their photos; the camera rises over the lake under the end card."
+  }
+ ],
+ "gaps": {
+  "lead": 0.3,
+  "breath": 0.5,
+  "breath_from": "b",
+  "before": {},
+  "outro_gap": 1,
+  "outro_len": 3.52
+ },
+ "music": {
+  "file": "assets/music/lemonmusiclab-lofi-lofi-music.mp3",
+  "lufs": -19.5,
+  "duck": 8,
+  "fade": 0.8,
+  "bar0": 0.069,
+  "bar": 1.5648,
+  "parts": [
+   {
+    "from": 0
+   },
+   {
+    "at": "c",
+    "from": 36.06
+   },
+   {
+    "from": 158.11,
+    "end": 163.6
+   }
+  ]
+ }
+}

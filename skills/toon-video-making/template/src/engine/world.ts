@@ -225,7 +225,7 @@ export abstract class World {
     cam.fov = c.fov; cam.near = 0.1; cam.far = 1200; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     this.light(t, scene, c.look, cam);
-    for (const cd of this.cards) cd.mat.color.setRGB(...this.castTint);
+    for (const cd of this.cards) { cd.base = this.castTint; cd.mat.color.setRGB(...this.castTint); }
     this.trees.forEach((g, i) => { g.rotation.z = 0.012 * Math.sin(t * 1.1 + i); g.rotation.x = 0.01 * Math.sin(t * 0.8 + i * 2); });
     this.life(t);
     this.story.pose(this, t, cam);
@@ -299,6 +299,8 @@ export const drawHand = (g: CanvasRenderingContext2D) => {
  *  Design box w x h units, origin (the floor point) at (ox, oy) from the top-left. Redrawn only when it changes. */
 export class Card {
   mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; blob: THREE.Mesh;
+  /** the light's tint on this card: the world sets it for the cast every frame (Mood.cast); white for any other card */
+  base: V3 = [1, 1, 1];
   private cv = document.createElement("canvas"); private tex: THREE.CanvasTexture; private key = ""; private k = 0;
   constructor(parent: THREE.Object3D, private w: number, private h: number, private ox: number, private oy: number, shadow = true) {
     this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
@@ -330,7 +332,7 @@ export class Card {
     this.mesh.position.set(p[0], p[1], p[2]);
     this.mesh.rotation.set(0, Math.atan2(cam.position.x - p[0], cam.position.z - p[2]), 0);
     this.mesh.scale.setScalar(scale);
-    this.mat.color.setScalar(1);
+    this.mat.color.setRGB(this.base[0], this.base[1], this.base[2]);
     this.blob.visible = p[1] < 0.05 && scale > 0.5;
     this.blob.position.set(p[0], 0.008, p[2]); this.blob.scale.set(0.7 * scale, 0.32 * scale, 1);
   }
