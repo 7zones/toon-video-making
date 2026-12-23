@@ -34,6 +34,16 @@ From the script's pictures, decide and write in `docs/brief.md` (World):
 - **The light**: the mood of the danger and the mood after the turn (default dusk, then daylight; a story at night or
   in the rain passes its own pair).
 
+- **One object that carries the story**, when the topic allows: the same thing in every scene, changing its meaning (a
+  key that becomes a code, then a lock; a coin that rolls from hand to hand and leads the camera). It joins the scenes
+  and gives the explanation one picture to remember.
+
+## Rough cut first
+Pose the whole story with plain boxes, the cast in simple stances and every `T` key in place, then draft it. Check that
+a stranger could follow it, that the shots alternate (the motion check below) and that nothing needs a word to be
+understood. Only then build the place, the props and the small life, starting with whatever that draft shows is
+weakest. Detail added to a shot that later changes is lost, and a finished first scene hides a story that doesn't work.
+
 ## Building the place (`set.ts`)
 ```ts
 export class Place extends World {
@@ -178,13 +188,21 @@ w.seller.show(cam, [x, 0, z], 1, (g) => rick(g, SELLER, o), JSON.stringify(o, q2
   that sees it, the wide and high ones too.
 - Expressions carry the story: worried through the danger, relieved or stern at the fix, waving at the end.
 - Pop things in with `pop(t, at)` (springy) and out with `ramp(..., easeIn)`.
+- Something with weight (a phone dropped, a coin rolling to rest, a sign swinging, a box landing) moves better on a
+  measured curve than on an easing. Film the real thing on a phone held still, or use a freely licensed clip, then
+  `docker run --rm -v "$PWD":/w -w /w reel-py python tools/motion_ref.py clip.mov --look` (a grid to read the object's
+  box from) and `... clip.mov drop --box X,Y,W,H`: it writes `motion/drop.json` and a picture of the path to check. In
+  the pose: `const p = follow(drop, t - T.drop, { rest: { x: 1, y: 1 } })` from `engine/motion.ts`, then
+  `mesh.position.set(x0 + p.x * w, y0 - p.y * h, z)`; `impact(drop, t - T.drop)` for the squash, and `drop.hits` for the
+  sound cues. Characters keep their own cartoon timing.
 
 ## A 3D phone's screen (canvas pages, 720 x 1480)
-`engine/screen.ts` has the frame and iOS pieces: `status`, `icon`, `G` (glyphs), `badge`, `chevron`, `toggle`,
-`group` (rows), `title`, `tapRing`, the real Cài đặt pages `home(s1)`, `settingsRoot(s2)`, `general(s3)`,
-`swUpdate(cai, bat)`, `autoPage(a, b)`, `messages`, and transitions `slide(g, t, at, from, to)` and `fade(...)`. A
-page is `(g, t) => void`: draw this story's own pages in `pages.ts` with big type so they read on a phone. No real
-brand, no logo, no invented version number.
+`engine/screen.ts` has the frame and iOS pieces: `status`, `icon`, `G` (glyphs), `badge`, `chevron`, `toggle`, `group`
+(rows), `title`, `tapRing`, the real Cài đặt pages `home(s1)`, `settingsRoot(s2)`, `general(s3)`, `swUpdate(cai,
+bat)`, `autoPage(a, b)`, `messages`, `callButton(g, x, y, r, "end" | "answer")` for calls (a plain bar on a red circle
+read as "edit"), and transitions `slide(g, t, at, from, to)` and `fade(...)`. A page is `(g, t) => void`: draw this
+story's own pages in `pages.ts` with big type so they read on a phone. No real brand, no logo, no invented version
+number.
 
 ## Real iPhone screens (`engine/screens.tsx`, laid over the 3D phone in `src/reel/screens.tsx`)
 Use them wherever the viewer has to act or recognise their own phone (settings paths, a scam message, an app screen).

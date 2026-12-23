@@ -39,6 +39,16 @@ place, characters or props: the owner rejected a test video that did.
 - `template/assets/sfx/SOURCES.md`: the sound-effect library (70 files with their pages and what each sounds like).
 - `template/docs/rules.md`: the house rules for the script, the hook and natural voice lines (GPT reads it too).
 
+## How to work (Claude Opus 5.6)
+- Hold on to the goal: who watches, and what they must do afterwards. Every picture, and every check, is judged by it.
+- Rough cut first: all beats keyed and staged with plain shapes, one draft end to end, before any detail. Then repeat:
+  look, name the single worst thing, fix it, look again. Detail goes where that shows it is needed.
+- Look at stills at full size yourself; a script cannot tell you that a hand misses its prop. You cannot play the video
+  or hear it: movement is read from strips and the motion check, sound from the mix's numbers.
+- Whoever built a shot sees what they meant. A fresh critic (a new subagent, `tools/critic.py`) sees what is there.
+- Two critic rounds at most. After that fix only confirmed faults, and tell the owner what is still weakest.
+- End every subagent's brief with: "Think for yourself; don't just trust or obey other agents."
+
 ## Workflow
 
 ### 1. New project
@@ -115,7 +125,8 @@ for a cut, if needed), the cast with a look each, the key props, the two light m
 `src/reel/set.ts` (replace the starter's placeholder completely) and write `src/reel/t.ts` (one key per picture beat),
 `story.ts`, `props.ts` and `pages.ts` as needed, `screens.tsx`, `cues.ts`, and the caption rest windows in `config.ts`,
 following `references/story.md`. Every line's `picture` in `reel.json` is the plan; improve it, but every picture must
-say what its words say at the moment they are said. Look at the first stills as a stranger would: a lived-in place,
+say what its words say at the moment they are said. Then stage every beat roughly, make one draft, and only then add
+detail (`references/story.md`, "Rough cut first"). Look at the first stills as a stranger would: a lived-in place,
 characters who read at a glance, props that explain. Then:
 ```bash
 node tools/keys.mjs                       # every key next to its word; misses listed
@@ -128,6 +139,7 @@ node tools/cues.mjs && docker run --rm -v "$PWD":/w -w /w reel-py python tools/m
 tools/draft.sh                            # out/drafts/reel_9x16.mp4
 docker run --rm -v "$PWD":/w -w /w reel-py python tools/qa.py out/drafts/reel_9x16.mp4
 docker run --rm -v "$PWD":/w -w /w reel-py python tools/qa_motion.py out/drafts/reel_9x16.mp4
+python3 tools/critic.py out/drafts/reel_9x16.mp4   # a pack for a fresh critic: references/checks.md, "The fresh critic"
 tools/draft.sh 4x5; tools/draft.sh 1x1; tools/draft.sh 16x9
 tools/serve.sh 4951                       # the owner's review page on http://localhost:4951 (background; re-run after new drafts)
 ```

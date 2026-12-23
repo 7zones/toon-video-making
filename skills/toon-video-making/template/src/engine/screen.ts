@@ -40,6 +40,10 @@ export const icon = (g: CanvasRenderingContext2D, x: number, y: number, s: numbe
   g.restore();
 };
 export const G = {
+  handset: (g: CanvasRenderingContext2D) => {
+    g.fillStyle = "#fff"; g.beginPath(); g.moveTo(-41, 3); g.quadraticCurveTo(0, -31, 41, 3); g.quadraticCurveTo(46, 10, 41, 17); g.quadraticCurveTo(36, 23, 28, 20); g.lineTo(17, 16);
+    g.quadraticCurveTo(12, 13, 13, 3); g.quadraticCurveTo(0, -3, -13, 3); g.quadraticCurveTo(-12, 13, -17, 16); g.lineTo(-28, 20); g.quadraticCurveTo(-36, 23, -41, 17); g.quadraticCurveTo(-46, 10, -41, 3); g.closePath(); g.fill();
+  },
   gear: (g: CanvasRenderingContext2D) => { g.fillStyle = "#fff"; gearPath(g, 0, 0, 36, 9); g.fill("evenodd"); },
   bell: (g: CanvasRenderingContext2D) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(-24, 16); g.quadraticCurveTo(-22, -30, 0, -32); g.quadraticCurveTo(22, -30, 24, 16); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 22, 8, 0, Math.PI * 2); g.fill(); },
   plane: (g: CanvasRenderingContext2D) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(0, -34); g.lineTo(6, -6); g.lineTo(34, 8); g.lineTo(6, 4); g.lineTo(4, 26); g.lineTo(14, 34); g.lineTo(-14, 34); g.lineTo(-4, 26); g.lineTo(-6, 4); g.lineTo(-34, 8); g.lineTo(-6, -6); g.closePath(); g.fill(); },
@@ -48,6 +52,11 @@ export const G = {
   update: (g: CanvasRenderingContext2D) => { g.strokeStyle = "#fff"; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 24, -2.6, 1.2); g.stroke(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(12, 30); g.lineTo(-4, 14); g.lineTo(-4, 40); g.closePath(); g.fill(); },
   disk: (g: CanvasRenderingContext2D) => { g.strokeStyle = "#fff"; g.lineWidth = 9; g.strokeRect(-24, -20, 48, 40); },
   clock: (g: CanvasRenderingContext2D) => { g.strokeStyle = "#fff"; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.moveTo(0, -14); g.lineTo(0, 0); g.lineTo(12, 8); g.stroke(); },
+};
+/** a round call button: a red one ends the call (handset lying down), a green one answers it (handset upright) */
+export const callButton = (g: CanvasRenderingContext2D, x: number, y: number, r: number, kind: "end" | "answer") => {
+  g.save(); g.translate(x, y); g.fillStyle = kind === "end" ? "#ff3b30" : "#34c759"; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+  g.scale(r / 76, r / 76); if (kind === "answer") g.rotate(-2.36); G.handset(g); g.restore();
 };
 export const badge = (g: CanvasRenderingContext2D, x: number, y: number, r = 22) => {
   g.fillStyle = RED; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();

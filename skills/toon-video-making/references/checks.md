@@ -22,12 +22,27 @@ Every rule here came from a real defect or an owner note on earlier reels.
    dropped to a change every 2.5 s): add shots on the new words. Run it on the finals too: a full-screen phone page
    held 2.3 s with only the caption changing passed on the draft (its encoding noise counted as motion) and failed on
    the final; give a held screen a small action that says the line (a thumb that comes toward a button and stops).
-5. Watch the whole draft. Some defects only appear in a full render (a ghost of the previous caption over 3D scenes
-   was one); stills never show them.
+5. Go through the whole rendered draft, a frame every half second (the critic's sheets have them). Some defects only
+   appear in a full render (a ghost of the previous caption over 3D scenes was one); single stills never show them.
 6. At every real-screen transition, a strip of frames at 4 to 10 fps: the screen leaves the phone and lands back on it
    exactly, and is gone before anything appears where it was.
 7. The other shapes: `tools/still.sh --shape 4x5 ...` (and 1x1, 16x9) at the key moments, then their drafts.
-8. Write the timeline for the report: every key moment next to the word spoken then.
+8. The fresh critic (below), at most two rounds; every finding confirmed on a still, then fixed or explained.
+9. Write the timeline for the report: every key moment next to the word spoken then.
+
+## The fresh critic
+- `python3 tools/critic.py out/drafts/reel_9x16.mp4` packs sheets, full-size stills, the narration with its times and a
+  prompt. Start a NEW subagent with only "Read <pack>/prompt.md and do what it says." It tells the story back from the
+  pictures alone, then reads the words and lists every line whose picture says something else, then the faults.
+- Read its retelling first. Where a stranger guessed wrong with the sound off, viewers will too: change the picture.
+- Never tell it what changed or what a prop means. One critic a round. Confirm every finding on a still before touching
+  anything. The style, the hook and whatever the owner chose are not up for review, and a fix must keep the house rules
+  (it once proposed showing the money fly away).
+- Checked on a finished reel with two faults planted: the wrong scene under one sentence and a picture cut at the side.
+  It ranked them first and second, both `SURE`, and found the hang-up button read as "edit".
+- A new idea against the old one (another cover, another world, a restaged scene): `tools/critic.py <new> --against
+  <old>` makes two packs with the sides hidden and swapped, one new subagent each, then `--reveal <winner 1> <winner 2>`.
+  Keep the new one only when it wins.
 
 ## World
 - Every video gets its own world: its own place, cast with their own looks, and props, designed from its script. A
